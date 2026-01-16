@@ -1,0 +1,195 @@
+.logo-container{
+    width: 100px;
+}
+.logo-container > img{
+    width: 100%;
+}
+
+.main-container {
+    margin-top: 65px;
+}
+
+.form-container{
+    max-width: 600px;
+    margin: 10px auto;
+}
+.form-container h1{
+    font-weight: 300;
+    font-size: 2.5rem;
+}
+
+.dropzone {
+    border: 1px dashed #ced4da;
+    border-radius: 5px;
+    background: white;
+}
+#imageUpload{
+    margin-bottom: 20px;
+    min-height: 80px;
+}
+
+div.has-error > input {
+    border: 1px solid #dc3545;
+}
+
+div.has-error> .form-text {
+    color: #dc3545;
+}
+
+#successModal .fa-thumbs-up {
+    font-size: 7.5rem;
+    color: #2ebf2e;
+}
+
+#successModal .fa-thumbs-down {
+    font-size: 7.5rem;
+    color: #e13535;
+}
+
+#success-text{
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+/* Sidebar Section Headers */
+.sidebar-section {
+    position: relative;
+    margin: 20px 0 8px;
+    padding: 8px 15px;
+    color: #6c757d;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: rgba(0, 0, 0, 0.03);
+    border-left: 3px solid #4b8cf7;
+    border-radius: 0 3px 3px 0;
+}
+
+/* Collapsible Menu Items */
+.sidebar-collapse {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    color: #495057;
+    transition: all 0.3s ease;
+}
+
+.sidebar-collapse:hover {
+    background-color: rgba(0, 0, 0, 0.03);
+    text-decoration: none;
+    color: #4b8cf7;
+}
+
+.sidebar-collapse[aria-expanded="true"] {
+    font-weight: 600;
+    color: #4b8cf7;
+}
+
+.sidebar-collapse .menu-arrow {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.2s ease;
+}
+
+.sidebar-collapse[aria-expanded="true"] .menu-arrow {
+    transform: translateY(-50%) rotate(90deg);
+}
+
+/* Nested Menu Items */
+.side-menu .list-unstyled {
+    padding-left: 15px;
+}
+
+.side-menu .list-unstyled .list-unstyled {
+    padding-left: 20px;
+}
+
+/* Active State */
+.side-menu .active {
+    color: #4b8cf7;
+    background-color: rgba(75, 140, 247, 0.1);
+    border-left: 3px solid #4b8cf7;
+}
+
+/* Icons */
+.side-menu i {
+    margin-right: 10px;
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+    .sidebar-section {
+        margin: 15px 0 5px;
+        padding: 6px 10px;
+        font-size: 0.65rem;
+    }
+    
+    .sidebar-collapse {
+        padding: 8px 10px;
+        font-size: 0.9rem;
+    }
+}
+
+.sidebar-section:not(:first-child) {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Collapsible Section Styling */
+.sidebar-collapse {
+    cursor: pointer;
+    position: relative;
+    padding-right: 30px;
+}
+
+.sidebar-collapse:after {
+    content: '\f0d7';
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: transform 0.3s ease;
+}
+
+.sidebar-collapse[aria-expanded="true"]:after {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+/* Active State for Menu Items */
+.side-menu > li > a.active {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-left: 3px solid #4b8cf7;
+    padding-left: 12px;
+}
+
+/* Hover Effect for Menu Items */
+.side-menu > li > a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Nested Menu Items */
+.side-menu .list-unstyled {
+    padding-left: 20px;
+    margin-top: 5px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991px) {
+    .sidebar-section {
+        padding: 0 10px;
+    }
+    
+    .sidebar-collapse:after {
+        right: 10px;
+    }
+}

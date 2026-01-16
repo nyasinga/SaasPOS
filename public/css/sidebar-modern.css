@@ -1,0 +1,151 @@
+/* Modern Sidebar Styling */
+#side-main-menu {
+    padding: 15px 0;
+}
+
+#side-main-menu > li {
+    margin-bottom: 3px;
+}
+
+#side-main-menu > li > a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #6c757d;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+    margin: 2px 10px;
+    position: relative;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+#side-main-menu > li > a i {
+    margin-right: 12px;
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+#side-main-menu > li > a:hover {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    color: #667eea;
+    transform: translateX(5px);
+}
+
+#side-main-menu > li > a:hover i {
+    color: #667eea;
+    transform: scale(1.1);
+}
+
+#side-main-menu > li > a[aria-expanded="true"] {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%);
+    color: #667eea;
+    font-weight: 600;
+    border-left: 3px solid #667eea;
+}
+
+#side-main-menu > li.active > a,
+#side-main-menu > li > a.active {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+    color: #667eea;
+    font-weight: 600;
+    border-left: 3px solid #667eea;
+}
+
+/* Submenu Styling */
+#side-main-menu .collapse.list-unstyled {
+    padding-left: 20px;
+    margin-top: 5px;
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 0 0 8px 8px;
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+#side-main-menu .collapse.list-unstyled li {
+    margin-bottom: 2px;
+}
+
+#side-main-menu .collapse.list-unstyled li a {
+    display: block;
+    padding: 10px 15px 10px 45px;
+    color: #6c757d;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    font-size: 13px;
+    position: relative;
+}
+
+#side-main-menu .collapse.list-unstyled li a:before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 6px;
+    height: 6px;
+    background: #cbd5e0;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+#side-main-menu .collapse.list-unstyled li a:hover {
+    background: rgba(102, 126, 234, 0.1);
+    color: #667eea;
+    padding-left: 50px;
+}
+
+#side-main-menu .collapse.list-unstyled li a:hover:before {
+    background: #667eea;
+    width: 8px;
+    height: 8px;
+}
+
+#side-main-menu .collapse.list-unstyled li.active a,
+#side-main-menu .collapse.list-unstyled li a.active {
+    background: rgba(102, 126, 234, 0.15);
+    color: #667eea;
+    font-weight: 600;
+    padding-left: 50px;
+}
+
+#side-main-menu .collapse.list-unstyled li.active a:before,
+#side-main-menu .collapse.list-unstyled li a.active:before {
+    background: #667eea;
+    width: 8px;
+    height: 8px;
+}
+
+/* Collapse Arrow Indicator */
+#side-main-menu > li > a[data-toggle="collapse"] {
+    padding-right: 45px;
+}
+
+#side-main-menu > li > a[data-toggle="collapse"] .chevron-icon {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    transition: all 0.3s ease;
+    font-size: 14px;
+}
+
+#side-main-menu > li > a[data-toggle="collapse"][aria-expanded="true"] .chevron-icon {
+    transform: translateY(-50%) rotate(90deg);
+    color: #667eea;
+}
+
+#side-main-menu > li > a[data-toggle="collapse"]:hover .chevron-icon {
+    color: #667eea;
+}
+
+/* Smooth collapse animation */
+#side-main-menu .collapse {
+    transition: all 0.3s ease;
+}
+
