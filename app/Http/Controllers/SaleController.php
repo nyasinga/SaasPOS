@@ -784,11 +784,15 @@ class SaleController extends Controller
                         $point = (int)($data['grand_total'] / $lims_reward_point_setting_data->per_point_amount);
                         $lims_customer_data->points += $point;
                         $lims_customer_data->save();
-                        RewardPoint::create([
+                        $rewardPointData = [
                             'points' => $point,
                             'customer_id' => $lims_customer_data->id,
-                            'sale_id' => $lims_sale_data->id,
-                        ]);
+                        ];
+                        // Only include sale_id if the column exists in the database
+                        if (Schema::hasColumn('reward_points', 'sale_id')) {
+                            $rewardPointData['sale_id'] = $lims_sale_data->id;
+                        }
+                        RewardPoint::create($rewardPointData);
                     }
                 }
             }
@@ -3295,15 +3299,17 @@ class SaleController extends Controller
 
             //new invoice view file(dev:maynuddin)
             $invoice_settings = InvoiceSetting::active_setting();
-            if($invoice_settings->size == 'a4') {
+            if($invoice_settings && $invoice_settings->size) {
+                if($invoice_settings->size == 'a4') {
                     return view('backend.setting.invoice_setting.a4', compact('invoice_settings','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'paid_by_info', 'change_amount', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
-            }elseif($invoice_settings->size == '58mm'){
-                return view('backend.setting.invoice_setting.58mm', compact('invoice_settings','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
-            }elseif($invoice_settings->size == '80mm'){
-                return view('backend.setting.invoice_setting.80mm', compact('invoice_settings','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                }elseif($invoice_settings->size == '58mm'){
+                    return view('backend.setting.invoice_setting.58mm', compact('invoice_settings','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                }elseif($invoice_settings->size == '80mm'){
+                    return view('backend.setting.invoice_setting.80mm', compact('invoice_settings','lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
+                }
             }
             // old invoice code
-            elseif($lims_pos_setting_data->invoice_option == 'A4') {
+            if($lims_pos_setting_data->invoice_option == 'A4') {
                 return view('backend.sale.a4_invoice', compact('lims_sale_data', 'currency_code', 'lims_product_sale_data', 'lims_biller_data', 'lims_warehouse_data', 'lims_customer_data', 'lims_payment_data', 'numberInWords', 'paid_by_info', 'sale_custom_fields', 'customer_custom_fields', 'product_custom_fields', 'qrText', 'totalDue', 'lims_bill_by'));
             }
             elseif($lims_sale_data->sale_type == 'online'){
